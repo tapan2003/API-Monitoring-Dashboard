@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Monitor</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="shell"><span class="brand"><span class="dot"></span> API Monitor</span><span class="local">Local dashboard</span></div></header>
+  <main class="shell">
+    <div class="heading"><div><h1>Endpoint health</h1><p>Monitor uptime, response times and recent checks.</p></div><button id="refresh">Refresh</button></div>
+    <section class="stats"><article><span>Monitored endpoints</span><strong id="total">0</strong></article><article><span>Operational</span><strong id="up">0</strong></article><article><span>Failing</span><strong id="down">0</strong></article></section>
+    <section class="panel"><h2>Add endpoint</h2><form id="add-form"><label>Name<input id="name" required maxlength="80" placeholder="Website API"></label><label>Endpoint URL<input id="url" type="url" required placeholder="https://example.com/health"></label><label>Check interval (seconds)<input id="interval" type="number" min="30" max="3600" value="60" required></label><button type="submit">Add monitor</button></form><p id="message" role="status"></p></section>
+    <section class="panel"><h2>Monitors</h2><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Status</th><th>24h uptime</th><th>Response</th><th>Last check</th><th>Actions</th></tr></thead><tbody id="monitors"></tbody></table></div><p id="empty">Add an endpoint to begin monitoring.</p></section>
+    <section id="history-panel" class="panel" hidden><div class="heading"><h2 id="history-title">Recent checks</h2><button id="close-history">Close</button></div><p id="chart-label">Response time (ms), oldest to newest</p><div id="chart" class="chart" aria-label="Recent response times"></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>HTTP status</th><th>Response</th><th>Result</th></tr></thead><tbody id="history"></tbody></table></div></section>
+  </main><script src="app.js"></script>
+</body></html>
